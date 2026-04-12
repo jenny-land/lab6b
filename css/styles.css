@@ -1,4 +1,4 @@
-/* ── NEW IN THIS STEP: Design tokens ── */
+/* ── Design tokens ── */
 :root {
   /* Colour palette */
   --bg: #faf8f4;
@@ -19,7 +19,7 @@
   --radius: 12px;
   --radius-lg: 20px;
 
-  /* Font scale — v1 naming kept */
+  /* Font scale */
   --font-base: 1rem; /* 16px */
   --font-lg: 1.125rem; /* 18px */
   --font-xl: 1.375rem; /* 22px */
