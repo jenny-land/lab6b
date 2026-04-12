@@ -1,0 +1,928 @@
+<!doctype html>
+<!-- =====================================================
+     POTS Survival Guide
+     build plan: 
+     1. html skeleton, 
+     2. css base and variables
+     3. Navigation 
+     4. Hero & Quick Help- gradiant, 2 column layout, bittons, video place holders, card styles
+     5. Hydration- Layouts- 2 column, cards, Accordians, animations
+     6. cooling- styles -like hydration, 
+     7. toolkit & checklist- cards lists
+     8. transcript, low energy, and about apages
+     9. add artdm proj videos, edit transcript w ai
+===================================================== -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POTS Heat Survival Guide</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- NAVIGATION — logo  5 nav buttons  Low Energy toggle -->
+    <nav id="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <button class="nav-logo" aria-label="Go to home page">
+          POTS·Guide
+        </button>
+        <ul class="nav-links" role="list">
+          <li><button id="nav-hydration">Hydration</button></li>
+          <li><button id="nav-cooling">Cooling</button></li>
+          <li><button id="nav-toolkit">Toolkit</button></li>
+          <li><button id="nav-transcript">Transcript</button></li>
+          <li><button id="nav-about">About</button></li>
+        </ul>
+        <div class="le-toggle">
+          <label for="le-switch">Low Energy</label>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              id="le-switch"
+              aria-label="Toggle Low Energy Mode"
+            />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Low Energy banner (hidden until JS activates it) -->
+    <div class="le-banner" role="status" aria-live="polite">
+      Low Energy Mode is ON — simplified layout, larger text, reduced motion
+    </div>
+
+    <main id="main-content">
+      <!-- ══════════════════ HOME ══════════════════ -->
+      <div id="home" class="page-section active">
+        <!-- Hero -->
+        <div class="hero">
+          <div class="hero-inner">
+            <div class="hero-text">
+              <p class="hero-eyebrow">POTS Heat Survival Guide</p>
+              <h1>Stay Cool, Stay Hydrated</h1>
+              <p>
+                Living with POTS means heat hits differently. This guide is a
+                toolkit built from real experience — practical strategies,
+                explained simply, designed to be used however works best for
+                you.
+              </p>
+              <div class="hero-btns">
+                <button class="btn btn-primary">▶ Watch</button>
+                <button class="btn btn-outline">🎧 Listen Only</button>
+                <button class="btn btn-ghost">📖 Read Transcript</button>
+              </div>
+            </div>
+
+            <div class="hero-video">
+              <div class="media-stack">
+                <!-- Video placeholder -->
+                <div
+                  class="video-placeholder"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Play main introduction video"
+                >
+                  <div class="play-btn"><div class="play-icon"></div></div>
+                  <span class="vid-label"
+                    >POTS Heat Survival Guide — Full Video</span
+                  >
+                  <span class="vid-duration">8:24</span>
+                </div>
+                <!-- Audio bar  -->
+                <div
+                  class="audio-placeholder"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Listen to audio-only version"
+                >
+                  <div class="audio-play-icon">
+                    <div class="play-tri"></div>
+                  </div>
+                  <span class="audio-label">Listen only — audio version</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /hero -->
+
+        <!-- Quick Help cards -->
+        <div class="quick-help">
+          <div class="quick-help-inner">
+            <p class="section-label">Quick access</p>
+            <h2>What do you need right now?</h2>
+            <p class="quick-help-sub">
+              Jump to the section that fits your moment.
+            </p>
+            <div class="quick-cards">
+              <button class="quick-card" aria-label="Hydration Help">
+                <div class="card-icon">💧</div>
+                <h3>Hydration Help</h3>
+                <p>Water, electrolytes, and how much matters for POTS.</p>
+                <span class="card-arrow">Explore →</span>
+              </button>
+
+              <button class="quick-card" aria-label="Cooling Down">
+                <div class="card-icon">❄️</div>
+                <h3>Cooling Down</h3>
+                <p>
+                  Fans, cooling towels, ice — what works and how to use them.
+                </p>
+                <span class="card-arrow">Explore →</span>
+              </button>
+
+              <button class="quick-card" aria-label="Low Energy Day">
+                <div class="card-icon">🛌</div>
+                <h3>Low Energy Day</h3>
+                <p>
+                  When you're running on empty. Gentle strategies that help.
+                </p>
+                <span class="card-arrow">Explore →</span>
+              </button>
+
+              <!--Symptom Support -->
+              <button class="quick-card" aria-label="Symptom Support">
+                <div class="card-icon"><span class="rcross">✚</span></div>
+                <h3>Symptom Support</h3>
+                <p>Flares, crashes, and what you can do in the moment.</p>
+                <span class="card-arrow">Explore →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /home -->
+
+      <!-- ══════════════════ HYDRATION ══════════════════ -->
+      <div id="hydration" class="page-section">
+        <section>
+          <div class="section-header">
+            <p class="section-label">Section 1 of 4</p>
+            <h2>💧 Hydration</h2>
+            <p>
+              Why fluid intake is a core part of managing POTS — and how to do
+              it right.
+            </p>
+          </div>
+
+          <div class="two-col-grid">
+            <!-- Left: media -->
+            <div class="media-stack">
+              <div
+                class="video-placeholder"
+                role="button"
+                tabindex="0"
+                aria-label="Play hydration video"
+              >
+                <div class="play-btn"><div class="play-icon"></div></div>
+                <span class="vid-label">Why hydration matters for POTS</span>
+                <span class="vid-duration">2:10</span>
+              </div>
+              <div
+                class="audio-placeholder"
+                role="button"
+                tabindex="0"
+                aria-label="Listen to audio explanation"
+              >
+                <div class="audio-play-icon"><div class="play-tri"></div></div>
+                <span class="audio-label">Audio explanation</span>
+              </div>
+              <div class="media-badge-row">
+                <span class="media-badge">📖 View transcript</span>
+                <span class="media-badge">📥 Tip sheet</span>
+              </div>
+            </div>
+
+            <!-- Right: tips + accordions -->
+            <div>
+              <div class="tips-card">
+                <h3>Quick Tips</h3>
+                <ul class="tip-list">
+                  <li>
+                    <span class="tip-dot"></span
+                    ><span
+                      >Aim for <strong>2–3 liters</strong> of fluid per day,
+                      more on hot days or during activity.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tip-dot"></span
+                    ><span
+                      >Drink a large glass of water
+                      <strong>immediately upon waking</strong> — your body is
+                      already dehydrated overnight.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tip-dot"></span
+                    ><span
+                      ><strong>Sip consistently</strong> throughout the day
+                      rather than drinking large amounts at once.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tip-dot"></span
+                    ><span
+                      >Cold water can cause a faster
+                      <strong>gastric response</strong> — helpful for quick
+                      symptom relief.</span
+                    >
+                  </li>
+                  <li>
+                    <span class="tip-dot"></span
+                    ><span
+                      >Watch for signs of overhydration — electrolyte balance
+                      matters just as much as volume.</span
+                    >
+                  </li>
+                </ul>
+                <button class="expand-btn" id="hydr-btn" aria-expanded="false">
+                  💡 Deeper explanation
+                </button>
+                <div class="expand-panel" id="hydr-panel" role="region">
+                  In POTS, the autonomic nervous system has trouble regulating
+                  blood flow and blood pressure, especially when upright.
+                  Adequate hydration increases blood volume, which helps
+                  counteract the pooling of blood in the lower extremities. This
+                  is why doctors often recommend higher fluid intake for POTS
+                  patients than for the general population.
+                </div>
+              </div>
+
+              <!-- Accordions — v2 style, no emojis -->
+              <div class="accordion">
+                <button
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="electro-body"
+                >
+                  <span
+                    ><span class="rcross">✚</span> Why electrolytes matter</span
+                  >
+                  <span class="acc-chevron"></span>
+                </button>
+                <div class="accordion-body" id="electro-body" role="region">
+                  <div class="media-stack mt-2">
+                    <div
+                      class="video-placeholder"
+                      style="max-height: 180px"
+                      role="button"
+                      tabindex="0"
+                      aria-label="Play electrolytes video"
+                    >
+                      <div class="play-btn" style="width: 44px; height: 44px">
+                        <div
+                          class="play-icon"
+                          style="
+                            border-left-width: 14px;
+                            border-top-width: 8px;
+                            border-bottom-width: 8px;
+                          "
+                        ></div>
+                      </div>
+                      <span class="vid-label">Electrolytes explained</span>
+                      <span class="vid-duration">1:30</span>
+                    </div>
+                    <div class="audio-placeholder" role="button" tabindex="0">
+                      <div class="audio-play-icon">
+                        <div class="play-tri"></div>
+                      </div>
+                      <span class="audio-label">Quick audio explanation</span>
+                    </div>
+                  </div>
+                  <p style="margin-top: 1rem">
+                    Sodium helps your body <em>hold onto</em> the fluid you
+                    drink. Without enough electrolytes, water passes through
+                    without expanding blood volume. Options like electrolyte
+                    packets, salty snacks, or LMNT/Nuun tablets can make a real
+                    difference.
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion">
+                <button
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="drinks-body"
+                >
+                  <span>Best drinks for POTS</span>
+                  <span class="acc-chevron"></span>
+                </button>
+                <div class="accordion-body" id="drinks-body" role="region">
+                  <p>
+                    Water is always a good base, but for POTS you often need
+                    more sodium. Try: electrolyte drinks (low sugar), coconut
+                    water, broth, or simply adding a pinch of salt and a squeeze
+                    of lemon to water. Avoid excess caffeine and alcohol — both
+                    are dehydrating.
+                  </p>
+                </div>
+              </div>
+
+              <div class="accordion">
+                <button
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="timing-body"
+                >
+                  <span>Timing your fluids</span>
+                  <span class="acc-chevron"></span>
+                </button>
+                <div class="accordion-body" id="timing-body" role="region">
+                  <p>
+                    Front-load your fluids early in the day when possible. Drink
+                    before you feel thirsty — thirst is a late signal. Keeping a
+                    visible water bottle nearby is a simple reminder that helps
+                    more than you'd think.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- /hydration -->
+
+      <!-- ══════════════════ COOLING ══════════════════ -->
+      <div id="cooling" class="page-section">
+        <div class="cooling-inner">
+          <section>
+            <div class="section-header">
+              <p class="section-label">Section 2 of 4</p>
+              <h2>❄️ Cooling Strategies</h2>
+              <p>
+                Explore each strategy below — open any section to see tips and a
+                quick demo.
+              </p>
+            </div>
+
+            <div class="two-col-grid">
+              <!-- Left: shared cooling video + audio -->
+              <div class="media-stack">
+                <div
+                  class="video-placeholder"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Play cooling strategies video"
+                >
+                  <div class="play-btn"><div class="play-icon"></div></div>
+                  <span class="vid-label">Cooling Strategies Overview</span>
+                  <span class="vid-duration">4:30</span>
+                </div>
+                <div
+                  class="audio-placeholder"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Listen to cooling audio"
+                >
+                  <div class="audio-play-icon">
+                    <div class="play-tri"></div>
+                  </div>
+                  <span class="audio-label">Audio walkthrough</span>
+                </div>
+                <div class="media-badge-row">
+                  <span class="media-badge">📖 View transcript</span>
+                </div>
+              </div>
+
+              <!-- Right: 4 accordions -->
+              <div>
+                <div class="accordion">
+                  <button
+                    class="accordion-trigger"
+                    aria-expanded="false"
+                    aria-controls="cool-towel"
+                  >
+                    <span>Cooling Towel</span>
+                    <span class="acc-chevron"></span>
+                  </button>
+                  <div class="accordion-body" id="cool-towel" role="region">
+                    <ul class="tip-list">
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Wet with cold water, wring out, and place on the
+                          <strong>back of the neck</strong> for the fastest
+                          cooling effect.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Also effective on
+                          <strong>wrists and inner elbows</strong> — major pulse
+                          points.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Re-wet every 10–15 minutes or when it stops feeling
+                          cool.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Travel-friendly — fits in a small bag and can be
+                          stored in a cooler.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="accordion">
+                  <button
+                    class="accordion-trigger"
+                    aria-expanded="false"
+                    aria-controls="cool-fan"
+                  >
+                    <span>Fan</span>
+                    <span class="acc-chevron"></span>
+                  </button>
+                  <div class="accordion-body" id="cool-fan" role="region">
+                    <ul class="tip-list">
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Moving air helps sweat evaporate faster, pulling heat
+                          away from the body.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Pair with a <strong>damp cloth</strong> for an
+                          evaporative cooling combo.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Small <strong>USB-powered fans</strong> are great for
+                          staying cool at a desk or in bed.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >In hot rooms, place a bowl of ice in front of the fan
+                          to cool the air before it reaches you.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="accordion">
+                  <button
+                    class="accordion-trigger"
+                    aria-expanded="false"
+                    aria-controls="cool-ice"
+                  >
+                    <span>Ice Pack / Cold Water</span>
+                    <span class="acc-chevron"></span>
+                  </button>
+                  <div class="accordion-body" id="cool-ice" role="region">
+                    <ul class="tip-list">
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Hold an ice pack at your
+                          <strong>wrist, neck, or groin</strong> — large blood
+                          vessels sit close to the skin there.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >A <strong>cool foot soak</strong> can quickly reduce
+                          core temperature.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Drinking ice-cold water activates a rapid blood
+                          pressure response useful during a flare.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Avoid full ice baths — too much cold can trigger a
+                          vasovagal response.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="accordion">
+                  <button
+                    class="accordion-trigger"
+                    aria-expanded="false"
+                    aria-controls="cool-outdoor"
+                  >
+                    <span>Outdoor Heat</span>
+                    <span class="acc-chevron"></span>
+                  </button>
+                  <div class="accordion-body" id="cool-outdoor" role="region">
+                    <ul class="tip-list">
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Go outside
+                          <strong>early morning or after sunset</strong> when
+                          it's cooler — avoid 10am–4pm peak heat.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Bring a cooling kit: towel, water bottle, portable
+                          fan, shade hat.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          ><strong>Loose, light-colored clothing</strong>
+                          reflects heat instead of absorbing it.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >If you feel dizzy,
+                          <strong>sit or lie down immediately</strong> — don't
+                          push through it.</span
+                        >
+                      </li>
+                      <li>
+                        <span class="tip-dot"></span
+                        ><span
+                          >Pre-cool indoors before going out — start from a
+                          lower baseline temperature.</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- /cooling -->
+
+      <!-- ══════════════════ TOOLKIT ══════════════════ -->
+      <div id="toolkit" class="page-section">
+        <section>
+          <div class="section-header">
+            <p class="section-label">Quick reference</p>
+            <h2>🧰 Toolkit</h2>
+            <p>Fast, practical help for when you need it most.</p>
+          </div>
+
+          <div class="toolkit-cards">
+            <div class="toolkit-card">
+              <div class="toolkit-card-header">
+                <div class="tk-icon">💧</div>
+                <h3>Hydration</h3>
+              </div>
+              <div class="toolkit-card-body">
+                <p>
+                  Your hydration strategy for POTS — fluids, timing, and
+                  electrolytes.
+                </p>
+                <div class="quick-action-btns">
+                  <button class="qa-btn">▶ Watch clip</button>
+                  <button class="qa-btn">🎧 Listen</button>
+                  <button class="qa-btn">📖 Deep dive</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolkit-card">
+              <div class="toolkit-card-header">
+                <div class="tk-icon">❄️</div>
+                <h3>Cooling</h3>
+              </div>
+              <div class="toolkit-card-body">
+                <p>
+                  Quick techniques to bring your body temperature down safely.
+                </p>
+                <div class="quick-action-btns">
+                  <button class="qa-btn">▶ Watch clip</button>
+                  <button class="qa-btn">🎧 Listen</button>
+                  <button class="qa-btn">Explore tools</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolkit-card">
+              <div class="toolkit-card-header">
+                <div class="tk-icon">🛌</div>
+                <h3>Low Energy Day</h3>
+              </div>
+              <div class="toolkit-card-body">
+                <p>
+                  Conserving energy, pacing yourself, and still taking care of
+                  your body.
+                </p>
+                <div class="quick-action-btns">
+                  <button class="qa-btn">▶ Watch clip</button>
+                  <button class="qa-btn">🎧 Listen</button>
+                  <button class="qa-btn">Low Energy Mode</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolkit-card">
+              <div class="toolkit-card-header">
+                <div class="tk-icon">
+                  <span class="rcross" style="font-size: 2rem">✚</span>
+                </div>
+                <h3>Symptom Support</h3>
+              </div>
+              <div class="toolkit-card-body">
+                <p>
+                  What to do during a flare or crash — quick actions that can
+                  help.
+                </p>
+                <div class="quick-action-btns">
+                  <button class="qa-btn">▶ Watch clip</button>
+                  <button class="qa-btn">🎧 Listen</button>
+                  <button class="qa-btn">📋 Flare checklist</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Daily Checklist -->
+          <div class="text-center">
+            <p class="section-label">Daily plan</p>
+            <h2>Your Daily Survival Checklist</h2>
+            <p>Tap an item to check it off and replay its media.</p>
+          </div>
+
+          <div class="checklist">
+            <div class="checklist-item" id="check-hydrate">
+              <div class="check-circle">✓</div>
+              <span class="check-label">💧 Hydrate — 2–3 liters today</span>
+              <span class="check-media-hint">▶ replay</span>
+            </div>
+            <div class="checklist-item" id="check-electro">
+              <div class="check-circle">✓</div>
+              <span class="check-label"
+                ><span class="rcross">✚</span> Add electrolytes</span
+              >
+              <span class="check-media-hint">▶ replay</span>
+            </div>
+            <div class="checklist-item" id="check-cool">
+              <div class="check-circle">✓</div>
+              <span class="check-label"
+                >❄️ Stay cool — use your cooling tools</span
+              >
+              <span class="check-media-hint">▶ replay</span>
+            </div>
+            <div class="checklist-item" id="check-pace">
+              <div class="check-circle">✓</div>
+              <span class="check-label">🛌 Pace yourself</span>
+              <span class="check-media-hint">▶ replay</span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- /toolkit -->
+
+      <!-- ══════════════════ TRANSCRIPT ══════════════════ -->
+      <div id="transcript" class="page-section">
+        <section>
+          <div class="section-header">
+            <p class="section-label">Accessibility feature</p>
+            <h2>📖 Transcript / Learn</h2>
+            <p>
+              Full transcript with clickable timestamps. Follow along or read
+              instead of watching.
+            </p>
+          </div>
+
+          <div class="transcript-layout">
+            <!-- Sticky player column -->
+            <div class="transcript-player">
+              <div class="media-stack">
+                <div
+                  class="video-placeholder"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Play video to follow along"
+                >
+                  <div class="play-btn"><div class="play-icon"></div></div>
+                  <span class="vid-label">Play to follow along</span>
+                </div>
+                <div class="audio-placeholder" role="button" tabindex="0">
+                  <div class="audio-play-icon">
+                    <div class="play-tri"></div>
+                  </div>
+                  <span class="audio-label">Audio version</span>
+                </div>
+              </div>
+              <div class="media-badge-row mt-1">
+                <span class="media-badge">📥 Download transcript</span>
+              </div>
+            </div>
+
+            <!-- Transcript scroll column -->
+            <div class="ts-scroll" role="log" aria-label="Video transcript">
+              <div class="ts-intro">
+                Click any row to jump to that point in the video.
+              </div>
+
+              <div
+                class="ts-block active"
+                tabindex="0"
+                aria-label="Jump to 0:00"
+              >
+                <span class="ts-time">0:00</span>
+                <span class="ts-text"
+                  >Hey — welcome. If you're here, you probably know how badly
+                  heat can wreck your day when you have POTS. I'm going to walk
+                  you through the strategies that actually help me, and explain
+                  why they work.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 0:42">
+                <span class="ts-time">0:42</span>
+                <span class="ts-text"
+                  >Let's start with hydration. For most people, drinking water
+                  is just staying healthy. For those of us with POTS, it's more
+                  like a medication. The volume of fluid in your bloodstream
+                  directly affects how your heart and blood vessels can do their
+                  job.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 1:20">
+                <span class="ts-time">1:20</span>
+                <span class="ts-text"
+                  >But water alone isn't always enough. That's where
+                  electrolytes come in — specifically sodium. Sodium helps your
+                  body hold onto the water you drink, actually expanding blood
+                  volume instead of just passing through.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 2:05">
+                <span class="ts-time">2:05</span>
+                <span class="ts-text"
+                  >Now let's talk about cooling. Heat causes blood vessels to
+                  dilate — bad news for POTS because it means even less blood
+                  returns to your heart. Anything you can do to stay cool is
+                  directly managing your symptoms.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 2:48">
+                <span class="ts-time">2:48</span>
+                <span class="ts-text"
+                  >This is a cooling towel. You wet it with cold water, wring it
+                  out, and place it on your neck. The evaporation pulls heat
+                  away from your body rapidly. It's cheap, portable, and it
+                  works.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 3:30">
+                <span class="ts-time">3:30</span>
+                <span class="ts-text"
+                  >Fans work on the same principle — moving air speeds up
+                  evaporation from your skin. If you combine a fan with a damp
+                  towel or cloth, you get an evaporative cooling effect that can
+                  drop your perceived temperature significantly.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 4:15">
+                <span class="ts-time">4:15</span>
+                <span class="ts-text"
+                  >Ice packs are useful for pulse point cooling. Your wrists,
+                  neck, and inner elbows have large blood vessels near the
+                  surface. Cooling blood there helps cool your whole body
+                  faster.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 5:00">
+                <span class="ts-time">5:00</span>
+                <span class="ts-text"
+                  >Going outside during heat is something I have to plan
+                  carefully. Early morning or evening, light clothing, shade,
+                  and always — always — having my cooling kit with me.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 6:10">
+                <span class="ts-time">6:10</span>
+                <span class="ts-text"
+                  >Low energy days are different. On those days, the goal isn't
+                  to do everything right — it's to do what you can to not make
+                  things worse. Gentle hydration, staying horizontal when
+                  possible, minimizing exertion.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 7:00">
+                <span class="ts-time">7:00</span>
+                <span class="ts-text"
+                  >Managing POTS is a constant negotiation with your body. These
+                  tools don't fix it — but they give you more agency in your
+                  day. That's what this guide is about. Not curing anything.
+                  Just helping you function better, more days than not.</span
+                >
+              </div>
+              <div class="ts-block" tabindex="0" aria-label="Jump to 7:48">
+                <span class="ts-time">7:48</span>
+                <span class="ts-text"
+                  >Thank you for watching, listening, or reading. Take care of
+                  yourself. Use the toolkit whenever you need it.</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- /transcript -->
+
+      <!-- ══════════════════ ABOUT ══════════════════ -->
+      <div id="about" class="page-section">
+        <section>
+          <div class="about-grid">
+            <div class="about-text">
+              <p class="section-label">Who made this</p>
+              <h2>Why This Matters to Me</h2>
+              <p>
+                POTS — Postural Orthostatic Tachycardia Syndrome — is a
+                condition most people have never heard of, even though it
+                affects millions. It's invisible, unpredictable, and hard to
+                explain.
+              </p>
+              <p>
+                Heat is one of the most common and disabling triggers. On a hot
+                day, something as simple as standing up to get a glass of water
+                can send your heart rate soaring and leave you horizontal for
+                hours.
+              </p>
+              <p>
+                I built this guide because I wanted a resource that actually
+                made sense — one that explained the <em>why</em> behind every
+                recommendation, and that was accessible to people who might be
+                too tired to read a long medical document.
+              </p>
+              <p>
+                This is a project built with lived experience. Every tip here is
+                something that has helped me — or someone in my life — navigate
+                a hard day.
+              </p>
+              <div class="about-tags">
+                <span class="tag">POTS awareness</span>
+                <span class="tag">dysautonomia</span>
+                <span class="tag">heat management</span>
+                <span class="tag">accessibility-first</span>
+                <span class="tag">lived experience</span>
+              </div>
+            </div>
+
+            <div class="media-stack">
+              <div
+                class="video-placeholder"
+                role="button"
+                tabindex="0"
+                aria-label="Play personal reflection video"
+              >
+                <div class="play-btn"><div class="play-icon"></div></div>
+                <span class="vid-label">My Story — Personal Reflection</span>
+                <span class="vid-duration">3:00</span>
+              </div>
+              <div class="audio-placeholder" role="button" tabindex="0">
+                <div class="audio-play-icon"><div class="play-tri"></div></div>
+                <span class="audio-label">Listen to my reflection</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- /about -->
+    </main>
+
+    <footer>
+      <strong>POTS Heat Survival Guide</strong> — Built with care for the
+      chronic illness community.<br />
+      Lab 6 Rich Media · Web 2 + Digital Video Assignment
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="javascript/script.js"></script>
+  </body>
+</html>
