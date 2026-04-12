@@ -16,7 +16,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>POTS Heat Survival Guide</title>
+    <title>
+      POTS Heat Survival Guide — Step 03: Navigation &amp; Page Routing
+    </title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
@@ -25,15 +27,37 @@
     <!-- NAVIGATION — logo  5 nav buttons  Low Energy toggle -->
     <nav id="site-nav" role="navigation" aria-label="Main navigation">
       <div class="nav-inner">
-        <button class="nav-logo" aria-label="Go to home page">
-          POTS·Guide
+        <button
+          class="nav-logo"
+          onclick="showPage('home')"
+          aria-label="Go to home page"
+        >
+          POTS<span>·</span>Guide
         </button>
         <ul class="nav-links" role="list">
-          <li><button id="nav-hydration">Hydration</button></li>
-          <li><button id="nav-cooling">Cooling</button></li>
-          <li><button id="nav-toolkit">Toolkit</button></li>
-          <li><button id="nav-transcript">Transcript</button></li>
-          <li><button id="nav-about">About</button></li>
+          <li>
+            <button onclick="showPage('hydration')" id="nav-hydration">
+              Hydration
+            </button>
+          </li>
+          <li>
+            <button onclick="showPage('cooling')" id="nav-cooling">
+              Cooling
+            </button>
+          </li>
+          <li>
+            <button onclick="showPage('toolkit')" id="nav-toolkit">
+              Toolkit
+            </button>
+          </li>
+          <li>
+            <button onclick="showPage('transcript')" id="nav-transcript">
+              Transcript
+            </button>
+          </li>
+          <li>
+            <button onclick="showPage('about')" id="nav-about">About</button>
+          </li>
         </ul>
         <div class="le-toggle">
           <label for="le-switch">Low Energy</label>
@@ -91,7 +115,7 @@
                   >
                   <span class="vid-duration">8:24</span>
                 </div>
-                <!-- Audio bar  -->
+                <!-- Audio bar -->
                 <div
                   class="audio-placeholder"
                   role="button"
@@ -143,7 +167,7 @@
                 <span class="card-arrow">Explore →</span>
               </button>
 
-              <!--Symptom Support -->
+              <!-- Symptom Support -->
               <button class="quick-card" aria-label="Symptom Support">
                 <div class="card-icon"><span class="rcross">✚</span></div>
                 <h3>Symptom Support</h3>
@@ -252,7 +276,7 @@
                 </div>
               </div>
 
-              <!-- Accordions — v2 style, no emojis -->
+              <!-- Accordions  -->
               <div class="accordion">
                 <button
                   class="accordion-trigger"
@@ -389,7 +413,7 @@
                 </div>
               </div>
 
-              <!-- Right: 4 accordions -->
+              <!-- Right: 4 accordions-->
               <div>
                 <div class="accordion">
                   <button
