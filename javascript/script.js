@@ -20,9 +20,21 @@ Hero & Quick Help
    2. Add '.show' class  CSS opacity:1 + slide up
    3. After 3.5 seconds, remove '.show' fades out
    4. clearTimeout ensures rapid clicks reset the timer
+
+  Hydration: Layout & Accordions
+
+   Adds two new functions:
+   • toggleAccordion(bodyId, btn) — opens/closes
+     the accordion component
+   • toggleExpand(panelId, btn)   — toggles the
+     "Deeper explanation" panel
+
+    • Master delegated click handler
 ============================================== */
 
-/* ── Page routing ── */
+/* ── Page routing  ──
+   Hides all .page-section elements, then shows
+   the one whose id matches the requested page. */
 function showPage(id) {
   document
     .querySelectorAll(".page-section")
@@ -37,16 +49,73 @@ function showPage(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ── Toast notification ── */
+/* ── Toast notification (from Step 04) ──
+   Shows & hides message for 3.5 sec bottom-right,
+ */
 let toastTimer;
-
 function triggerToast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
-  el.classList.add("show"); // trigger CSS transition (opacity 0 → 1)
-  clearTimeout(toastTimer); // reset if called again quickly
+  el.classList.add("show");
+  clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), 3500);
 }
 
-/* ── Init - show home on load── */
+/* ── Accordion toggle ──
+   Opens or closes one accordion body. */
+function toggleAccordion(bodyId, btn) {
+  const body = document.getElementById(bodyId);
+  const open = body.classList.toggle("open");
+  btn.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open);
+}
+
+/* ── Expand panel toggle ──
+   "Deeper explanation"  */
+function toggleExpand(panelId, btn) {
+  const panel = document.getElementById(panelId);
+  const open = panel.classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  btn.textContent = open ? "💡 Hide explanation" : "💡 Deeper explanation";
+}
+
+/* ──Master click handler ──
+Better way
+   Instead of onclick="" on every element, we
+   attach ONE listener to the document and use
+   .closest() to check what was actually clicked.
+
+   Order matters
+   */
+document.addEventListener("click", function (e) {
+  /* Accordion trigger button */
+  const trigger = e.target.closest(".accordion-trigger");
+  if (trigger) {
+    toggleAccordion(trigger.dataset.target, trigger);
+    return;
+  }
+
+  /* Expand / deeper-explanation button */
+  const expandBtn = e.target.closest(".expand-btn");
+  if (expandBtn) {
+    toggleExpand(expandBtn.dataset.target, expandBtn);
+    return;
+  }
+
+  /* Navigation — any element with data-page */
+  const pageEl = e.target.closest("[data-page]");
+  if (pageEl) {
+    showPage(pageEl.dataset.page);
+    return;
+  }
+
+  /* Toast message — any element with data-toast */
+  const toastEl = e.target.closest("[data-toast]");
+  if (toastEl) {
+    triggerToast(toastEl.dataset.toast);
+    return;
+  }
+});
+
+/* ── Init: show the home page on load ── */
 showPage("home");

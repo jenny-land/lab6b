@@ -546,3 +546,162 @@ section {
 .mt-3 {
   margin-top: 1.5rem;
 }
+
+/* -------------------5- hydration ------------------*/
+
+/* ── Section header ── */
+.section-header {
+  margin-bottom: 2.5rem;
+}
+.section-header h2 {
+  font-size: var(--font-3xl);
+  margin-bottom: 0.5rem;
+}
+.section-header p {
+  color: var(--text-muted);
+  font-size: var(--font-lg);
+  max-width: 600px;
+}
+
+/* ── Two-column grid layout ──
+   for Hydration, Cooling, and About pages.
+   Media on one side, content on the other. */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tips card ── */
+.tips-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+.tips-card h3 {
+  font-size: var(--font-xl);
+  margin-bottom: 1.25rem;
+  color: var(--primary-dark);
+}
+.tip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.tip-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+/* CSS dot bullet instead of default list bullet */
+.tip-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+
+/* ── Accordion ──
+ .acc-chevron CSS shape + .accordion-body content */
+.accordion {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 0.65rem;
+}
+.accordion-trigger {
+  width: 100%;
+  background: var(--bg-section);
+  border: none;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--primary-dark);
+  cursor: pointer;
+  text-align: left;
+  gap: 0.75rem;
+  transition: background var(--transition);
+}
+.accordion-trigger:hover {
+  background: var(--primary-xlt);
+}
+.accordion-trigger.open {
+  background: var(--primary-xlt);
+} /* light green when open */
+
+/* CSS-drawn chevron — no image, no icon font needed!
+   A rotated box corner creates the arrow shape. */
+.acc-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg); /* points down = closed */
+  transition: transform var(--transition);
+  flex-shrink: 0;
+  margin-bottom: 3px;
+}
+.accordion-trigger.open .acc-chevron {
+  transform: rotate(225deg); /* points up = open */
+  margin-bottom: -3px;
+  margin-top: 3px;
+}
+
+.accordion-body {
+  display: none; /* hidden by default */
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--font-base);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.accordion-body.open {
+  display: block;
+} /* JS adds .open to reveal */
+
+/* Deeper-explanation panel */
+.expand-btn {
+  background: var(--accent-light);
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background var(--transition);
+}
+.expand-btn:hover {
+  background: var(--accent);
+}
+.expand-panel {
+  display: none;
+  background: var(--bg-section);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.expand-panel.open {
+  display: block;
+}
