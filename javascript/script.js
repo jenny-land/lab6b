@@ -30,6 +30,13 @@ Hero & Quick Help
      "Deeper explanation" panel
 
     • Master delegated click handler
+
+  Toolkit & Checklist
+
+    Adds functions: toggleCheck(id),  toggleLowEnergy(sw) 
+
+    master click:  .checklist-item, [data-le]  — clicks the LE switch
+    
 ============================================== */
 
 /* ── Page routing  ──
@@ -79,6 +86,18 @@ function toggleExpand(panelId, btn) {
   btn.textContent = open ? "💡 Hide explanation" : "💡 Deeper explanation";
 }
 
+/* Checklist toggle ──
+   Adds or removes .checked on the list item.
+   css for color change*/
+function toggleCheck(id) {
+  document.getElementById(id).classList.toggle("checked");
+}
+
+/* Low Energy Mode */
+function toggleLowEnergy(sw) {
+  document.body.classList.toggle("low-energy", sw.checked);
+}
+
 /* ──Master click handler ──
 Better way
    Instead of onclick="" on every element, we
@@ -88,7 +107,7 @@ Better way
    Order matters
    */
 document.addEventListener("click", function (e) {
-  /* Accordion trigger button */
+  /* Accordion trigger */
   const trigger = e.target.closest(".accordion-trigger");
   if (trigger) {
     toggleAccordion(trigger.dataset.target, trigger);
@@ -99,6 +118,23 @@ document.addEventListener("click", function (e) {
   const expandBtn = e.target.closest(".expand-btn");
   if (expandBtn) {
     toggleExpand(expandBtn.dataset.target, expandBtn);
+    return;
+  }
+
+  /* Checklist items — toggle their checked state */
+  const checkItem = e.target.closest(".checklist-item");
+  if (checkItem) {
+    toggleCheck(checkItem.id);
+    return;
+  }
+
+  /* Low Energy Mode button (data-le attribute) ──
+     Flips the hidden checkbox and calls toggleLowEnergy. */
+  const leBtn = e.target.closest("[data-le]");
+  if (leBtn) {
+    const sw = document.getElementById("le-switch");
+    sw.checked = !sw.checked;
+    toggleLowEnergy(sw);
     return;
   }
 
